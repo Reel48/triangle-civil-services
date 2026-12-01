@@ -148,6 +148,37 @@ for (const route of allRoutes) {
   });
 }
 
+test("favicons, app icons and share image are linked and served", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const hrefs = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')
+    .evaluateAll((links) => links.map((l) => l.getAttribute("href") ?? ""));
+  expect(hrefs.some((h) => h.startsWith("/favicon.ico"))).toBe(true);
+  expect(hrefs.some((h) => h.startsWith("/icon.svg"))).toBe(true);
+  expect(hrefs.some((h) => h.startsWith("/apple-icon.png"))).toBe(true);
+  expect(hrefs).toContain("/manifest.webmanifest");
+  for (const href of hrefs) {
+    expect((await request.get(href)).ok(), href).toBe(true);
+  }
+
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  for (const icon of manifest.icons) {
+    expect((await request.get(icon.src)).ok(), icon.src).toBe(true);
+  }
+
+  const ogImage = await page
+    .locator('meta[property="og:image"]')
+    .getAttribute("content");
+  const card = await request.get(new URL(ogImage ?? "").pathname + "?v=check");
+  expect(card.ok()).toBe(true);
+  expect(card.headers()["content-type"]).toBe("image/jpeg");
+  // WhatsApp skips link previews whose image is over ~300 KB.
+  expect((await card.body()).length).toBeLessThan(300_000);
+});
+
 test("projects index has its own title", async ({ page }) => {
   await page.goto("/projects");
   await expect(page).toHaveTitle(/^Projects \| /);

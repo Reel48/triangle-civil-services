@@ -12,8 +12,14 @@ import { site } from "./site";
  *
  * Omit `title` to keep the root layout's default title (used by the homepage).
  */
+// Facebook, LinkedIn, Slack and iMessage cache link images by URL. Bump this
+// whenever the card in src/app/opengraph-image.tsx changes so they fetch the
+// new one instead of showing the old card.
+const SHARE_IMAGE_VERSION = 2;
+
 const shareImage = {
-  url: "/opengraph-image",
+  url: `/opengraph-image?v=${SHARE_IMAGE_VERSION}`,
+  type: "image/jpeg",
   width: 1200,
   height: 630,
   alt: `${site.name} | ${site.tagline}`,

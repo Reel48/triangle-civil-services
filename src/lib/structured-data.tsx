@@ -13,6 +13,7 @@ export function localBusinessJsonLd(): JsonLd {
     name: site.name,
     legalName: site.legalName,
     url: site.url,
+    logo: `${site.url}/brand/tcs-logo.svg`,
     telephone: contact.phone,
     email: contact.email,
     foundingDate: `${site.founded}`,
