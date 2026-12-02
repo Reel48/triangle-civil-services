@@ -13,7 +13,6 @@ export type Project = {
   client: string;
   location: string;
   market: ProjectMarket;
-  year: number;
   scopeSummary: string;
   scope: string[];
   image?: string;
@@ -29,7 +28,6 @@ export const projects: Project[] = [
     client: "City of Sour Lake",
     location: "Sour Lake, TX",
     market: "Stormwater",
-    year: 2023,
     scopeSummary:
       "Detention pond construction and associated stormwater infrastructure.",
     scope: [
@@ -75,7 +73,6 @@ export const projects: Project[] = [
     client: "Lamar University",
     location: "Beaumont, TX",
     market: "Institutional",
-    year: 2023,
     scopeSummary:
       "Concrete foundations and site concrete for a university student center.",
     scope: [
@@ -108,7 +105,6 @@ export const projects: Project[] = [
     client: "Dick's Sporting Goods",
     location: "Beaumont, TX",
     market: "Commercial",
-    year: 2023,
     scopeSummary:
       "Foundations and site concrete for a new retail store build-out.",
     scope: [
@@ -152,7 +148,6 @@ export const projects: Project[] = [
     client: "Beaumont Cancer Center",
     location: "Beaumont, TX",
     market: "Institutional",
-    year: 2023,
     scopeSummary:
       "Concrete scope for a regional cancer treatment medical facility.",
     scope: [

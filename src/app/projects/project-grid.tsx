@@ -83,7 +83,7 @@ export function ProjectGrid() {
                   {p.title}
                 </h2>
                 <p className="mt-1 text-sm text-concrete-500">
-                  {p.location} · {p.year}
+                  {p.location}
                 </p>
                 <p className="mt-3 flex-1 text-concrete-600">
                   {p.scopeSummary}

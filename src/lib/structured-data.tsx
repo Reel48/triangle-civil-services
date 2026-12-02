@@ -62,7 +62,6 @@ export function projectJsonLd(project: Project): JsonLd {
     "@type": "CreativeWork",
     name: project.title,
     about: project.market,
-    dateCreated: `${project.year}`,
     locationCreated: {
       "@type": "Place",
       name: project.location,

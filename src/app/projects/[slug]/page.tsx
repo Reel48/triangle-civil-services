@@ -56,7 +56,7 @@ export default async function ProjectPage({
         ]}
       />
       <PageHero
-        eyebrow={`${project.market} · ${project.year}`}
+        eyebrow={project.market}
         title={project.title}
         lead={project.scopeSummary}
       />
@@ -115,7 +115,6 @@ export default async function ProjectPage({
               <Detail label="Client" value={project.client} />
               <Detail label="Location" value={project.location} />
               <Detail label="Market" value={project.market} />
-              <Detail label="Year" value={project.year.toString()} />
             </dl>
             <div className="mt-6 border-t border-concrete-200 pt-4">
               <Link
